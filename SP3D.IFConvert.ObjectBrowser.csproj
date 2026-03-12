@@ -8,4 +8,8 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Xbim.Essentials" Version="6.0.578" />
+  </ItemGroup>
+
 </Project>

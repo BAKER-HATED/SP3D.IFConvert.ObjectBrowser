@@ -1,24 +1,35 @@
-﻿using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Xbim.Common;
+using Xbim.Ifc;
+using Xbim.Ifc4.Kernel;
 
 namespace SP3D.IFConvert.ObjectBrowser
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            var store = IfcStore.Create("qwe");
+
+            foreach (IPersistEntity entity in store.Instances)
+            {
+                if (entity is IfcProject)
+                {
+                    // логика добавления проекта
+                    tvIfcObjects.Items.Add(new TreeViewItem()
+                    {
+                        Header = "Added by code"
+                    });
+                }
+            }
+
+
         }
     }
 }
